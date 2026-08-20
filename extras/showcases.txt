@@ -133,6 +133,7 @@ cv28             {. .}
 ss06             \\
 ss07             =~ !~
 ss10             Fl Tl fi fj fl ft
+ss11             camelCase getUserName isXMLParser
 
 # Arbitrary-length arrows #346
 

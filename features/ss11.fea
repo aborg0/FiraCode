@@ -1,0 +1,24 @@
+### Render camelCase as spaced lowercase
+
+@LowerAscii = [
+  a b c d e f g h i j k l m n o p q r s t u v w x y z
+  a.cv01 g.cv02 i.cv03 i.cv04 i.cv05 i.cv06 l.cv07 l.cv08 l.cv09 l.cv10 r.ss01 i.salt_low j.salt_low l.salt_low
+];
+
+@LowerAscii_left = [
+  a.camel_left b.camel_left c.camel_left d.camel_left e.camel_left f.camel_left g.camel_left h.camel_left i.camel_left j.camel_left k.camel_left l.camel_left m.camel_left n.camel_left o.camel_left p.camel_left q.camel_left r.camel_left s.camel_left t.camel_left u.camel_left v.camel_left w.camel_left x.camel_left y.camel_left z.camel_left
+  a.cv01.camel_left g.cv02.camel_left i.cv03.camel_left i.cv04.camel_left i.cv05.camel_left i.cv06.camel_left l.cv07.camel_left l.cv08.camel_left l.cv09.camel_left l.cv10.camel_left r.ss01.camel_left i.salt_low.camel_left j.salt_low.camel_left l.salt_low.camel_left
+];
+
+@UpperAscii = [
+  A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+];
+
+@UpperAscii_right = [
+  a.camel_right b.camel_right c.camel_right d.camel_right e.camel_right f.camel_right g.camel_right h.camel_right i.camel_right j.camel_right k.camel_right l.camel_right m.camel_right n.camel_right o.camel_right p.camel_right q.camel_right r.camel_right s.camel_right t.camel_right u.camel_right v.camel_right w.camel_right x.camel_right y.camel_right z.camel_right
+];
+
+lookup camel_case_boundary {
+  sub @LowerAscii' @UpperAscii by @LowerAscii_left;
+  sub @LowerAscii_left @UpperAscii' by @UpperAscii_right;
+} camel_case_boundary;

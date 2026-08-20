@@ -1,0 +1,30 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Ensure shell scripts and Unix executables always use LF line endings
+*.sh text eol=lf
+script/* text eol=lf
+script/check text eol=lf
+script/check_widths text eol=lf
+script/everything text eol=lf
+
+# Source and feature files
+*.fea text eol=lf
+*.glyphs text eol=lf
+*.py text eol=lf
+*.clj text eol=lf
+*.edn text eol=lf
+*.md text
+*.txt text
+*.json text
+
+# Binary font and media files
+*.otf binary
+*.ttf binary
+*.woff binary
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.svg binary
+*.zip binary

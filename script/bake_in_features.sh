@@ -21,8 +21,19 @@ for feat in "$@"; do
 	code_blocks+=("$(tr '\n' ' ' <<< "${code}")")
 done
 
-# code block is one line above name declaration
-linenum=$(sed -n "/tag = calt;/=" "${glyphs_file}")
-linenum=$((linenum - 1))
-# replace end of line (";) with code on specified line number
-sed -i -e "${linenum}s@\";\$@\n${code_blocks[*]}\";@" "${glyphs_file}"
+python -c '
+import sys, re
+
+glyphs_file = sys.argv[1]
+code_to_add = sys.argv[2]
+
+with open(glyphs_file, "r", encoding="utf-8") as f:
+    content = f.read()
+
+pattern = r"(code\s*=\s*\"[^\"]*?)(\";\s*tag\s*=\s*calt;)"
+content = re.sub(pattern, lambda m: m.group(1) + "\n" + code_to_add.replace("\\", "\\\\") + m.group(2), content, count=1)
+
+with open(glyphs_file, "w", encoding="utf-8") as f:
+    f.write(content)
+' "${glyphs_file}" "${code_blocks[*]}"
+
